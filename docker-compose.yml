@@ -1,0 +1,18 @@
+services:
+  kafka:
+    image: apache/kafka:3.9.0
+    container_name: tx-kafka
+    ports:
+      - "9092:9092"
+
+  postgres:
+    image: postgres:16
+    container_name: tx-postgres
+    environment:
+      POSTGRES_DB: diplomski
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: dado
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - ./schemaCreation.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
